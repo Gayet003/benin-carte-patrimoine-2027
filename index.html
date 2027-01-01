@@ -727,6 +727,47 @@ body.theme-blanc .skills li{background:#fdf8ee;border-color:var(--line)}
 body.theme-blanc .quicknav a{background:#ffffff;border-color:var(--line);color:var(--ink)}
 body.theme-blanc .quicknav a.hot,
 body.theme-blanc .quicknav a.fete{background:#fbf3e0;color:#7c5527}
+
+/* === Flèches de navigation : une grande flèche qui oriente le visiteur,
+   avec le nom de l'endroit où elle mène. Pas de mention de page. === */
+.nextpage a,.cover-start a{display:inline-flex;align-items:center;gap:16px;
+  min-height:66px;padding:10px 12px 10px 28px}
+.nav-dest{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;
+  font-size:1.12rem;line-height:1.1;text-align:left}
+.nav-arrow{flex:0 0 48px;width:48px;height:48px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;font-weight:800;line-height:1;
+  transition:transform .18s ease}
+.cover-start .nav-arrow{background:#ffd21f;color:#063a7a}
+body.theme-blanc .nextpage .nav-arrow{background:#7c5527;color:#ffffff}
+.nextpage a:hover .nav-arrow,.cover-start a:hover .nav-arrow{transform:translateX(4px)}
+.nextpage a.is-back{padding:10px 28px 10px 12px}
+.nextpage a.is-back:hover .nav-arrow{transform:translateX(-4px)}
+.nextpage a:focus-visible,.cover-start a:focus-visible{
+  outline:3px solid var(--ocre);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  .nav-arrow{transition:none}
+  .nextpage a:hover .nav-arrow,.cover-start a:hover .nav-arrow,
+  .nextpage a.is-back:hover .nav-arrow{transform:none}
+}
+
+/* === Titres des pages en arrière-plan (Bienvenue, Présentation,
+   Porto-Novo, Ouidah, Routes, Fêtes & statues) ===
+   Pareil partout : portable, ordinateur, peu importe l'écran où on
+   ouvre le lien. Avant : barre collée en haut, fond transparent avec
+   flou (backdrop-filter) — tout ce qui défilait derrière devenait
+   flou et les titres recouvraient le contenu.
+   Maintenant : fond plein et net derrière les titres, plus aucun
+   flou, et la barre reste en arrière-plan dans la page : elle défile
+   avec elle au lieu de rester collée par-dessus, sur tous les écrans. */
+.pagenav{position:static;z-index:auto;background:var(--bg);
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+body.theme-blanc .pagenav{background:#fdf8ee}
+.pagenav button{box-shadow:none}
+.quicknav{position:static;z-index:auto;background:var(--bg);
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+body.theme-blanc .quicknav{background:#fdf8ee}
+[id]{scroll-margin-top:16px}
 </style>
 </head>
 <body>
@@ -835,8 +876,8 @@ body.theme-blanc .quicknav a.fete{background:#fbf3e0;color:#7c5527}
 </section>
 
 <div class="cover-start">
-  <a href="#accueil">Commencer la visite → Page 2 : la présentation</a>
-  <p>Après cette première page : qui a fait ce site, puis les cartes de Porto-Novo et de Ouidah,
+  <a href="#accueil" aria-label="Aller à la présentation"><span class="nav-dest">Présentation</span><span class="nav-arrow" aria-hidden="true">→</span></a>
+  <p>Qui a fait ce site, puis les cartes de Porto-Novo et de Ouidah,
   les routes, les fêtes et les statues.</p>
 </div>
 </div>
@@ -1006,7 +1047,7 @@ body.theme-blanc .quicknav a.fete{background:#fbf3e0;color:#7c5527}
   </div>
 </div>
 
-<p class="nextpage"><a href="#porto-novo">Page suivante : le tableau de bord de Porto-Novo →</a></p>
+<p class="nextpage"><a href="#porto-novo" aria-label="Aller à Porto-Novo"><span class="nav-dest">Porto-Novo</span><span class="nav-arrow" aria-hidden="true">→</span></a></p>
 </div>
 
 <div class="page" id="page-porto" data-panel="porto" hidden>
@@ -1077,7 +1118,7 @@ body.theme-blanc .quicknav a.fete{background:#fbf3e0;color:#7c5527}
       <figcaption><strong>Le marché de Ouando, Porto-Novo</strong> — les couleurs et les voix du 5<sup>e</sup> arrondissement, le cœur vivant de la ville.</figcaption>
     </figure></div></section>
 
-<p class="nextpage"><a href="#ouidah">Page suivante : le tableau de bord de Ouidah →</a></p>
+<p class="nextpage"><a href="#ouidah" aria-label="Aller à Ouidah"><span class="nav-dest">Ouidah</span><span class="nav-arrow" aria-hidden="true">→</span></a></p>
 </div>
 
 <div class="page" id="page-ouidah" data-panel="ouidah" hidden>
@@ -1144,7 +1185,7 @@ body.theme-blanc .quicknav a.fete{background:#fbf3e0;color:#7c5527}
       <figcaption><strong>Le Temple des Pythons, Ouidah</strong> — sanctuaire vodun où les pythons royaux sont vénérés, face à la basilique.</figcaption>
     </figure></div></section>
 
-<p class="nextpage"><a href="#routes">Page suivante : les routes et les cheminements →</a></p>
+<p class="nextpage"><a href="#routes" aria-label="Aller aux routes et cheminements"><span class="nav-dest">Routes &amp; cheminements</span><span class="nav-arrow" aria-hidden="true">→</span></a></p>
 </div>
 
 <div class="page" id="page-routes" data-panel="routes" hidden>
@@ -1213,7 +1254,7 @@ body.theme-blanc .quicknav a.fete{background:#fbf3e0;color:#7c5527}
 </section>
 
 
-<p class="nextpage"><a href="#fetes">Page suivante : fêtes, vodun et statues →</a></p>
+<p class="nextpage"><a href="#fetes" aria-label="Aller aux fêtes, vodun et statues"><span class="nav-dest">Fêtes &amp; statues</span><span class="nav-arrow" aria-hidden="true">→</span></a></p>
 </div>
 
 <div class="page" id="page-fetes" data-panel="fetes" hidden>
@@ -1264,7 +1305,7 @@ body.theme-blanc .quicknav a.fete{background:#fbf3e0;color:#7c5527}
 
 
 
-<p class="nextpage"><a href="#accueil">← Retour à la présentation</a></p>
+<p class="nextpage"><a href="#accueil" class="is-back" aria-label="Retourner à la présentation"><span class="nav-arrow" aria-hidden="true">←</span><span class="nav-dest">Présentation</span></a></p>
 </div>
 </main>
 <div class="pattern pattern--bottom" aria-hidden="true"></div>
@@ -1298,7 +1339,7 @@ body.theme-blanc .quicknav a.fete{background:#fbf3e0;color:#7c5527}
 
 <script>
 /* Navigation des 6 pages — placée AVANT les cartes (gros fichier) pour que
-   « Page suivante », la barre des pages et tous les liens internes marchent
+   la flèche en bas, la barre des pages et tous les liens internes marchent
    dès le premier toucher, même si les cartes mettent du temps à charger.
    Le clic affiche directement la page : on ne dépend plus du seul
    changement de # dans l'adresse (si le # est déjà celui de la page visée,
@@ -1653,7 +1694,7 @@ function showPage(page, anchorId){
   });
   mountMapsFor(page);
   /* L'adresse suit toujours la page affichée, sans déclencher hashchange :
-     le prochain « Page suivante » ne peut plus tomber sur un # déjà en place. */
+     la prochaine flèche en bas ne peut plus tomber sur un # déjà en place. */
   var canonical = {bienvenue:'#bienvenue', accueil:'#accueil', porto:'#porto-novo',
     ouidah:'#ouidah', routes:'#routes', fetes:'#fetes'}[page];
   var wantedHash = anchorId ? '#' + anchorId : canonical;
@@ -1677,7 +1718,7 @@ function routeFromHash(){
     ? hash.slice(1) : null;
   showPage(page, anchor);
 }
-/* Les clics (barre des pages, « Page suivante », liens internes) sont gérés
+/* Les clics (barre des pages, la flèche en bas, liens internes) sont gérés
    par la navigation placée avant les cartes, qui appelle showPage directement.
    hashchange ne sert plus qu'au bouton retour et aux adresses collées. */
 window.addEventListener('hashchange', routeFromHash);
